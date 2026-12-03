@@ -1,0 +1,41 @@
+@* The model is a MobilityAgreement; its "Agreement" part holds the general agreement fields. *@
+@model GermanyConnect.Models.MobilityAgreement
+@{ ViewData["Title"] = "Create Mobility Agreement"; }
+
+<h2>Create a mobility agreement</h2>
+<p class="text-muted">You will be the coordinator of the new agreement. It starts with status <strong>Active</strong>.</p>
+
+<partial name="_Messages" />
+
+<form asp-action="CreateMobilityAgreement" method="post" class="card card-body">
+    <h6 class="text-muted">General</h6>
+    <div class="row">
+        <div class="col-md-8 mb-2"><label asp-for="Agreement.Title" class="form-label">Title *</label>
+            <input asp-for="Agreement.Title" class="form-control" maxlength="200" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="Agreement.PartnerUniId" class="form-label">Partner university *</label>
+            <select asp-for="Agreement.PartnerUniId" class="form-select" asp-items="ViewBag.PartnerUniversities" required>
+                <option value="">-- choose --</option>
+            </select></div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-2"><label asp-for="Agreement.StartDate" class="form-label">Start date *</label>
+            <input asp-for="Agreement.StartDate" type="date" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="Agreement.EndDate" class="form-label">End date *</label>
+            <input asp-for="Agreement.EndDate" type="date" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="SeatQuota" class="form-label">Seat quota *</label>
+            <input asp-for="SeatQuota" type="number" min="1" max="1000" class="form-control" required /></div>
+    </div>
+    <div class="mb-2"><label asp-for="Agreement.Scope" class="form-label">Scope</label>
+        <textarea asp-for="Agreement.Scope" class="form-control" maxlength="500" rows="2"></textarea></div>
+
+    <h6 class="text-muted mt-2">Mobility terms</h6>
+    <div class="row">
+        <div class="col-md-6 mb-2"><label asp-for="ExchangeTerms" class="form-label">Exchange terms</label>
+            <textarea asp-for="ExchangeTerms" class="form-control" maxlength="500" rows="2"></textarea></div>
+        <div class="col-md-6 mb-2"><label asp-for="DoubleDegreeTerms" class="form-label">Double-degree terms</label>
+            <textarea asp-for="DoubleDegreeTerms" class="form-control" maxlength="500" rows="2"></textarea></div>
+    </div>
+    <div class="mb-3"><label asp-for="TuitionArrangement" class="form-label">Tuition arrangement</label>
+        <input asp-for="TuitionArrangement" class="form-control" maxlength="300" /></div>
+    <div><button class="btn btn-primary">Create agreement</button></div>
+</form>

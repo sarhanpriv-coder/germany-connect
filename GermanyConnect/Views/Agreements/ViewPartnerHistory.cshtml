@@ -1,0 +1,35 @@
+@* The model is the list of rows returned by ViewPartnerHistory. *@
+@model List<GermanyConnect.Models.PartnerHistoryResult>
+@{ ViewData["Title"] = "Partner History"; }
+
+<h2>Cooperation history with a partner university</h2>
+
+<form asp-action="ViewPartnerHistory" method="get" class="card card-body mb-3">
+    <div class="row align-items-end">
+        <div class="col-md-6 mb-2"><label for="partnerUniId" class="form-label">Partner university *</label>
+            <select id="partnerUniId" name="partnerUniId" class="form-select" asp-items="ViewBag.PartnerUniversities" required>
+                <option value="">-- choose --</option>
+            </select></div>
+        <div class="col-md-3 mb-2"><button class="btn btn-primary w-100">Show history</button></div>
+    </div>
+</form>
+
+<partial name="_Messages" />
+
+@if (Model.Count > 0)
+{
+    <h5>@ViewBag.PartnerName (@Model.Count records)</h5>
+    <table class="table table-sm table-striped">
+        <thead><tr><th>Agreement</th><th>Type</th><th>Record ID</th><th>Title / purpose</th><th>From</th><th>To</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.AgreementId</td>
+                <td><span class="badge bg-secondary">@r.RecordType</span></td>
+                <td>@r.RecordId</td><td>@r.Title</td><td>@r.StartDate?.ToString("yyyy-MM-dd")</td><td>@r.EndDate?.ToString("yyyy-MM-dd")</td><td>@r.Status</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
