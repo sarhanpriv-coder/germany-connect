@@ -1,0 +1,27 @@
+@model GermanyConnect.Models.Course
+@{ ViewData["Title"] = "Add Course"; }
+
+<h2>Add a course</h2>
+<p class="text-muted">Adds a new course to one of the degree programs.</p>
+
+<partial name="_Messages" />
+
+<form asp-action="AddCourse" method="post" class="card card-body">
+    <div class="row">
+        <div class="col-md-4 mb-2"><label asp-for="Code" class="form-label">Course code *</label>
+            <input asp-for="Code" class="form-control" maxlength="20" placeholder="e.g. CS305" required /></div>
+        <div class="col-md-8 mb-2"><label asp-for="Title" class="form-label">Course title *</label>
+            <input asp-for="Title" class="form-control" maxlength="150" required /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-2"><label asp-for="CreditHours" class="form-label">Credit hours *</label>
+            <input asp-for="CreditHours" type="number" min="1" max="30" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="Level" class="form-label">Level *</label>
+            <input asp-for="Level" type="number" min="1" max="10" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="ProgramId" class="form-label">Program *</label>
+            <select asp-for="ProgramId" class="form-select" asp-items="ViewBag.Programs" required>
+                <option value="">-- choose --</option>
+            </select></div>
+    </div>
+    <div class="mt-2"><button class="btn btn-primary">Add course</button></div>
+</form>

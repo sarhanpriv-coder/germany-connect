@@ -1,0 +1,26 @@
+@{ ViewData["Title"] = "Send Notification"; }
+
+<h2>Send a notification</h2>
+<p class="text-muted">The person will see it in their Notifications page as unread.</p>
+
+<partial name="_Messages" />
+
+<form asp-action="Send" method="post" class="card card-body">
+    <div class="mb-2"><label for="recipientId" class="form-label">Recipient *</label>
+        <select id="recipientId" name="recipientId" class="form-select" asp-items="ViewBag.People" required>
+            <option value="">-- choose a person --</option>
+        </select></div>
+    <div class="row">
+        <div class="col-md-6 mb-2"><label for="category" class="form-label">Category *</label>
+            <select id="category" name="category" class="form-select" asp-items="ViewBag.Categories" required>
+                <option value="">-- choose --</option>
+            </select></div>
+        <div class="col-md-6 mb-2"><label for="urgency" class="form-label">Urgency *</label>
+            <select id="urgency" name="urgency" class="form-select" asp-items="ViewBag.Urgencies" required>
+                <option value="">-- choose --</option>
+            </select></div>
+    </div>
+    <div class="mb-3"><label for="message" class="form-label">Message * (max 500 characters)</label>
+        <textarea id="message" name="message" class="form-control" rows="3" maxlength="500" required>@ViewBag.Message</textarea></div>
+    <div><button class="btn btn-primary">Send notification</button></div>
+</form>

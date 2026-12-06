@@ -1,0 +1,50 @@
+@* The model is the ResearchProject being created. *@
+@model GermanyConnect.Models.ResearchProject
+@{
+    ViewData["Title"] = "Create Research Project";
+    var mine = ViewBag.MyProjects as List<GermanyConnect.Models.GiuParticipate> ?? new();
+}
+
+<h2>Create a research project</h2>
+<p class="text-muted">You will be registered automatically as the <strong>Principal Investigator</strong>. The project starts with status <strong>Active</strong>.</p>
+
+<partial name="_Messages" />
+
+<form asp-action="CreateResearchProject" method="post" class="card card-body mb-4">
+    <div class="mb-2"><label asp-for="Title" class="form-label">Title *</label>
+        <input asp-for="Title" class="form-control" maxlength="200" required /></div>
+    <div class="mb-2"><label asp-for="Description" class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control" maxlength="1000" rows="3"></textarea></div>
+    <div class="row">
+        <div class="col-md-4 mb-2"><label asp-for="StartDate" class="form-label">Start date *</label>
+            <input asp-for="StartDate" type="date" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="EndDate" class="form-label">End date *</label>
+            <input asp-for="EndDate" type="date" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="ResAgreementId" class="form-label">Research agreement (optional)</label>
+            <select asp-for="ResAgreementId" class="form-select" asp-items="ViewBag.ResearchAgreements">
+                <option value="">-- none --</option>
+            </select></div>
+    </div>
+    <div><button class="btn btn-primary">Create project</button></div>
+</form>
+
+<h5>Projects I take part in</h5>
+@if (mine.Count == 0)
+{
+    <p class="text-muted">You are not part of any research project yet.</p>
+}
+else
+{
+    <table class="table table-sm table-striped">
+        <thead><tr><th>ID</th><th>Title</th><th>My role</th><th>Status</th><th>Start</th><th>End</th></tr></thead>
+        <tbody>
+        @foreach (var g in mine)
+        {
+            <tr>
+                <td>@g.ProjectId</td><td>@g.Project.Title</td><td>@g.Role</td><td>@g.Project.Status</td>
+                <td>@g.Project.StartDate?.ToString("yyyy-MM-dd")</td><td>@g.Project.EndDate?.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

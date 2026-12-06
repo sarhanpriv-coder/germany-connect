@@ -1,0 +1,31 @@
+@{ ViewData["Title"] = "Join a Research Project"; }
+
+<h2>Join a research project</h2>
+<p class="text-muted">Only projects you have not joined yet are listed.</p>
+
+<partial name="_Messages" />
+
+@if ((int)ViewBag.ProjectCount == 0)
+{
+    <div class="alert alert-info">
+        There is no project left for you to join.
+        <a asp-action="ViewMyResearchProjects">See the projects you take part in</a>.
+    </div>
+}
+else
+{
+    <form asp-action="JoinResearchProject" method="post" class="card card-body">
+        <div class="row">
+            <div class="col-md-8 mb-2"><label for="projectId" class="form-label">Research project *</label>
+                <select id="projectId" name="projectId" class="form-select" asp-items="ViewBag.Projects" required>
+                    <option value="">-- choose a project --</option>
+                </select></div>
+            <div class="col-md-4 mb-2"><label for="role" class="form-label">My role *</label>
+                <select id="role" name="role" class="form-select" asp-items="ViewBag.Roles" required>
+                    <option value="">-- choose a role --</option>
+                </select></div>
+        </div>
+        <div><button class="btn btn-primary">Join project</button>
+            <a class="btn btn-outline-secondary ms-2" asp-action="ViewMyResearchProjects">My research projects</a></div>
+    </form>
+}

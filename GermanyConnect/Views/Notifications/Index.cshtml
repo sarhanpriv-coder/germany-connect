@@ -1,0 +1,57 @@
+@* The model is the list of rows returned by ViewMyNotifications. *@
+@model List<GermanyConnect.Models.NotificationResult>
+@{
+    ViewData["Title"] = "My Notifications";
+    bool unreadOnly = ViewBag.UnreadOnly == true;
+    int unread = ViewBag.UnreadCount is int u ? u : 0;
+    string UrgencyClass(string? x) => x switch { "High" => "bg-danger", "Medium" => "bg-warning text-dark", _ => "bg-secondary" };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="mb-0">My notifications @if (unread > 0) { <span class="badge rounded-pill bg-danger fs-6">@unread unread</span> }</h2>
+    <div class="btn-group">
+        <a class="btn btn-sm @(unreadOnly ? "btn-outline-primary" : "btn-primary")" asp-action="Index" asp-route-unreadOnly="false">All</a>
+        <a class="btn btn-sm @(unreadOnly ? "btn-primary" : "btn-outline-primary")" asp-action="Index" asp-route-unreadOnly="true">Unread only</a>
+    </div>
+</div>
+
+<partial name="_Messages" />
+
+@if (Model.Count > 0)
+{
+    if (unread > 0)
+    {
+        <form asp-action="MarkAllRead" method="post" class="mb-2">
+            <input type="hidden" name="unreadOnly" value="@(unreadOnly ? "true" : "false")" />
+            <button class="btn btn-sm btn-outline-success">Mark all as read</button>
+        </form>
+    }
+    <div class="list-group">
+    @foreach (var n in Model)
+    {
+        bool isRead = n.ReadStatus == true;
+        <div class="list-group-item @(isRead ? "" : "list-group-item-light border-start border-primary border-4")">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <span class="badge @UrgencyClass(n.Urgency)">@(n.Urgency ?? "-")</span>
+                    <span class="badge bg-light text-dark border">@(n.Category ?? "-")</span>
+                    <small class="text-muted ms-2">@n.Timestamp?.ToString("yyyy-MM-dd HH:mm")</small>
+                </div>
+                @if (isRead)
+                {
+                    <small class="text-muted">Read</small>
+                }
+                else
+                {
+                    <form asp-action="MarkRead" method="post">
+                        <input type="hidden" name="notifId" value="@n.NotifId" />
+                        <input type="hidden" name="unreadOnly" value="@(unreadOnly ? "true" : "false")" />
+                        <button class="btn btn-sm btn-outline-primary">Mark as read</button>
+                    </form>
+                }
+            </div>
+            <div class="mt-1 @(isRead ? "text-muted" : "fw-semibold")">@n.Message</div>
+        </div>
+    }
+    </div>
+}

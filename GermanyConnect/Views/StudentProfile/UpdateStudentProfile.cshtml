@@ -1,0 +1,29 @@
+@model GermanyConnect.Models.Student?
+@{ ViewData["Title"] = "Update Profile"; }
+
+<h2>Update my profile</h2>
+<p class="text-muted">Change your current semester, language level and CV.</p>
+
+<partial name="_Messages" />
+
+<form asp-action="UpdateStudentProfile" method="post" class="card card-body">
+    <div class="row">
+        <div class="col-md-4 mb-2"><label asp-for="CurrentSemester" class="form-label">Current semester *</label>
+            <select asp-for="CurrentSemester" class="form-select" required
+                    asp-items="new SelectList(Enumerable.Range(1, 14))">
+                <option value="">-- choose --</option>
+            </select></div>
+        <div class="col-md-4 mb-2"><label asp-for="LanguageLevel" class="form-label">Language level *</label>
+            <select asp-for="LanguageLevel" class="form-select" required
+                    asp-items="new SelectList(GermanyConnect.Controllers.StudentProfileController.LanguageLevels)">
+                <option value="">-- choose --</option>
+            </select></div>
+    </div>
+    <div class="mb-3"><label asp-for="Cv" class="form-label">CV (link or file path)</label>
+        <input asp-for="Cv" class="form-control" maxlength="300" />
+        <div class="form-text">Leave empty to keep your current CV.</div></div>
+    <div>
+        <button class="btn btn-primary">Save changes</button>
+        <a class="btn btn-outline-secondary" asp-action="ViewMyProfile">Back to my profile</a>
+    </div>
+</form>

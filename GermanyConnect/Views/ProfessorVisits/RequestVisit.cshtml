@@ -1,0 +1,34 @@
+@model GermanyConnect.Models.ProfessorVisit
+@{ ViewData["Title"] = "Request Visit"; }
+
+<h2>Request a visit to GIU</h2>
+<p class="text-muted">Only active agreements of your own university are listed. The visit starts with status <strong>Requested</strong>.</p>
+
+<partial name="_Messages" />
+
+@if (ViewBag.Success != null)
+{
+    <p><a class="btn btn-outline-primary btn-sm" asp-action="ViewVisitAgenda">View my visits</a></p>
+}
+
+<form asp-action="RequestVisit" method="post" class="card card-body">
+    <div class="row">
+        <div class="col-md-6 mb-2"><label asp-for="AgreementId" class="form-label">Cooperation agreement *</label>
+            <select asp-for="AgreementId" class="form-select" asp-items="ViewBag.Agreements" required>
+                <option value="">-- choose --</option>
+            </select></div>
+        <div class="col-md-6 mb-2"><label asp-for="HostFacultyId" class="form-label">GIU faculty to visit *</label>
+            <select asp-for="HostFacultyId" class="form-select" asp-items="ViewBag.Faculties" required>
+                <option value="">-- choose --</option>
+            </select></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-2"><label asp-for="StartDate" class="form-label">Start date *</label>
+            <input asp-for="StartDate" type="date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" required /></div>
+        <div class="col-md-6 mb-2"><label asp-for="EndDate" class="form-label">End date *</label>
+            <input asp-for="EndDate" type="date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" required /></div>
+    </div>
+    <div class="mb-3"><label asp-for="Purpose" class="form-label">Purpose *</label>
+        <textarea asp-for="Purpose" class="form-control" maxlength="300" rows="2" required></textarea></div>
+    <div><button class="btn btn-primary">Send request</button></div>
+</form>

@@ -1,0 +1,23 @@
+using System;
+using System.Collections.Generic;
+
+namespace GermanyConnect.Models;
+
+public partial class MobilityProgram
+{
+    public int OppId { get; set; }
+
+    public string? MobilityType { get; set; }
+
+    public string? Duration { get; set; }
+
+    public int? SendingUniId { get; set; }
+
+    public int? HostUniId { get; set; }
+
+    public virtual University? HostUni { get; set; }
+
+    public virtual Opportunity Opp { get; set; } = null!;
+
+    public virtual University? SendingUni { get; set; }
+}

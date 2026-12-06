@@ -1,0 +1,44 @@
+@* The model is the list of rows returned by GetPartnerDashboard. *@
+@model List<GermanyConnect.Models.PartnerDashboardResult>
+@{ ViewData["Title"] = "Partner Dashboard"; }
+
+<h2>Partner universities dashboard</h2>
+<p class="text-muted">One row per partner university, sorted by accepted students.</p>
+
+<partial name="_Messages" />
+
+@if (Model.Count > 0)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md"><div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.Count</div><div class="small text-muted">Partner universities</div></div></div></div>
+        <div class="col-6 col-md"><div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.Sum(r => r.ActiveAgreements)</div><div class="small text-muted">Active agreements</div></div></div></div>
+        <div class="col-6 col-md"><div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.Sum(r => r.Opportunities)</div><div class="small text-muted">Opportunities</div></div></div></div>
+        <div class="col-6 col-md"><div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.Sum(r => r.AcceptedStudents)</div><div class="small text-muted">Accepted students</div></div></div></div>
+        <div class="col-6 col-md"><div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.Sum(r => r.Visits)</div><div class="small text-muted">Professor visits</div></div></div></div>
+        <div class="col-6 col-md"><div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.Sum(r => r.ResearchProjects)</div><div class="small text-muted">Research projects</div></div></div></div>
+    </div>
+
+    <table class="table table-striped align-middle">
+        <thead><tr>
+            <th>Partner university</th><th class="text-end">Active agreements</th><th class="text-end">Opportunities</th>
+            <th class="text-end">Accepted students</th><th class="text-end">Visits</th><th class="text-end">Research projects</th>
+            <th></th></tr></thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.PartnerUniversity</td>
+                <td class="text-end">@r.ActiveAgreements</td><td class="text-end">@r.Opportunities</td>
+                <td class="text-end">@r.AcceptedStudents</td><td class="text-end">@r.Visits</td><td class="text-end">@r.ResearchProjects</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-controller="Agreements" asp-action="ViewPartnerHistory" asp-route-partnerUniId="@r.UniId">History</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
