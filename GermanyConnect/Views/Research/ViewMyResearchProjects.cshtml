@@ -1,0 +1,25 @@
+@* The model is the list of rows returned by ViewMyResearchProjects. *@
+@model List<GermanyConnect.Models.MyResearchProjectResult>
+@{ ViewData["Title"] = "My Research Projects"; }
+
+<h2>My research projects</h2>
+
+<partial name="_Messages" />
+
+@if (Model.Count > 0)
+{
+    <table class="table table-striped">
+        <thead><tr><th>ID</th><th>Project</th><th>My role</th><th>Status</th><th>Research areas</th><th class="text-end">Outputs</th></tr></thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.ProjectId</td><td>@r.Project</td><td>@r.MyRole</td>
+                <td><span class="badge @(r.Status == "Active" ? "bg-success" : "bg-secondary")">@r.Status</span></td>
+                <td>@(r.ResearchAreas ?? "-")</td><td class="text-end">@r.NumberOfOutputs</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<a class="btn btn-primary" asp-action="JoinResearchProject">Join another project</a>

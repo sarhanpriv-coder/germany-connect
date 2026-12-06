@@ -44,6 +44,8 @@ public class ActAsController : Controller
         {
             CurrentUser.Student => _db.Students.Any(s => s.PersonId == personId),
             CurrentUser.Coordinator => _db.GiuAcademics.Any(g => g.PersonId == personId),
+            CurrentUser.GiuAcademic => _db.GiuAcademics.Any(g => g.PersonId == personId),
+            CurrentUser.ProgramCoordinator => _db.GiuAcademics.Any(g => g.PersonId == personId),
             CurrentUser.Professor => _db.PartnerProfessors.Any(p => p.PersonId == personId),
             _ => false
         };

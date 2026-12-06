@@ -12,6 +12,9 @@ public static class CurrentUser
     public const string Student = "Student";
     public const string Coordinator = "Cooperation Coordinator";
     public const string Professor = "Partner Professor";
+    // Added for Component 5 (both are GIU academics in the database)
+    public const string GiuAcademic = "GIU Academic";
+    public const string ProgramCoordinator = "Program Coordinator";
 
     public static string? Role(HttpContext http) => http.Session.GetString("Role");
     public static int? PersonId(HttpContext http) => http.Session.GetInt32("PersonId");

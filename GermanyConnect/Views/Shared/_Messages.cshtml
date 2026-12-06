@@ -2,4 +2,5 @@
 @if (ViewBag.Info != null)    { <div class="alert alert-info">@ViewBag.Info</div> }
 @if (ViewBag.Success != null) { <div class="alert alert-success">@ViewBag.Success</div> }
 @if (ViewBag.Error != null)   { <div class="alert alert-danger">@ViewBag.Error</div> }
+@if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
 @if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }

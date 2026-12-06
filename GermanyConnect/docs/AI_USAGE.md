@@ -19,3 +19,17 @@ I used **Claude Code** (Anthropic's AI coding assistant, run in the terminal) as
 I reviewed this code, tested the pages myself, and can explain how each part works.
 
 > **Before you submit:** only keep the last paragraph if it is true. Adjust the wording to describe what you actually did, for example which parts you rewrote yourself.
+
+---
+
+## Component 5 — Research, Notifications & Dashboards
+
+I used **Claude** (Anthropic's AI assistant) as a helper for Component 5. I gave it the Milestone 3 specification, our Milestone 2 `Procedures.sql`/`Tables.sql` and the existing project, and asked it to write first drafts of the controllers and views in the same style as Components 1 and 2. I reviewed the code and can explain it (see `docs/STUDY_NOTES_Component5.md`). It did not create or change any SQL object.
+
+**Files it helped with.**
+- `Controllers/ResearchController.cs`, `NotificationsController.cs`, `DashboardsController.cs`
+- `Views/Research/*`, `Views/Notifications/*`, `Views/Dashboards/*`
+- `Models/Component5Results.cs`
+- Small edits: `Helpers/CurrentUser.cs` (two new role names), `Controllers/ActAsController.cs` and `Views/ActAs/Index.cshtml` (two new role cards), `Views/Shared/_RoleMenu.cshtml` (new links + unread badge), `Views/Shared/_Messages.cshtml` (`TempData["Success"]`)
+
+> Edit this paragraph so it describes what you really did and wrote yourself.

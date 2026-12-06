@@ -1,6 +1,16 @@
-@* Navbar links for the current role only (Component 1 and Component 2). *@
+@* Navbar links for the current role only (Components 1, 2 and 5). *@
 @using GermanyConnect.Helpers
-@{ string? role = CurrentUser.Role(Context); }
+@inject GermanyConnect.Models.AppDbContext Db
+@{
+    string? role = CurrentUser.Role(Context);
+    int? myId = CurrentUser.PersonId(Context);
+    int unread = 0;
+    if (myId != null)
+    {
+        try { unread = Db.Database.SqlQuery<int>($"SELECT dbo.GetUnreadCount({myId}) AS [Value]").AsEnumerable().First(); }
+        catch { unread = 0; }   // the menu must never break a page
+    }
+}
 
 @if (role == CurrentUser.Admin)
 {
@@ -11,6 +21,9 @@
             <li><a class="dropdown-item" asp-controller="AcademicCatalogue" asp-action="AddCourse">Add course</a></li>
             <li><a class="dropdown-item" asp-controller="PartnerUniversities" asp-action="Create">Add partner university</a></li>
         </ul>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Notifications" asp-action="Send">Send notification</a>
     </li>
 }
 else if (role == CurrentUser.Student)
@@ -43,6 +56,9 @@ else if (role == CurrentUser.Coordinator)
             <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="AddAgendaItem">Add agenda item</a></li>
         </ul>
     </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Dashboards" asp-action="PartnerDashboard">Partner dashboard</a>
+    </li>
 }
 else if (role == CurrentUser.Professor)
 {
@@ -52,5 +68,38 @@ else if (role == CurrentUser.Professor)
             <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="RequestVisit">Request a visit</a></li>
             <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="ViewVisitAgenda">View my visit agendas</a></li>
         </ul>
+    </li>
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Research</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="Research" asp-action="JoinResearchProject">Join a project</a></li>
+            <li><a class="dropdown-item" asp-controller="Research" asp-action="ViewMyResearchProjects">My research projects</a></li>
+        </ul>
+    </li>
+}
+else if (role == CurrentUser.GiuAcademic)
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Research</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="Research" asp-action="CreateResearchProject">Create research project</a></li>
+        </ul>
+    </li>
+}
+else if (role == CurrentUser.ProgramCoordinator)
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Dashboards" asp-action="OpportunityFillRates">Opportunity fill rates</a>
+    </li>
+}
+
+@* Every user who is a person has a notification inbox *@
+@if (role != null)
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Notifications" asp-action="Index">
+            Notifications
+            @if (unread > 0) { <span class="badge rounded-pill bg-danger">@unread</span> }
+        </a>
     </li>
 }
