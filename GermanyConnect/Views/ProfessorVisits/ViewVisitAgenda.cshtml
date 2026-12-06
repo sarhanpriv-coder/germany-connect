@@ -1,0 +1,30 @@
+@* The model is the agenda returned by ViewVisitAgenda for the chosen visit. *@
+@model List<GermanyConnect.Models.VisitAgendaResult>
+@{
+    ViewData["Title"] = "My Visit Agendas";
+    var visit = ViewBag.Visit as GermanyConnect.Models.ProfessorVisit;
+}
+
+<h2>Agenda of my visits</h2>
+
+<form asp-action="ViewVisitAgenda" method="get" class="card card-body mb-3">
+    <div class="row align-items-end">
+        <div class="col-md-8 mb-2"><label for="visitId" class="form-label">My visit *</label>
+            <select id="visitId" name="visitId" class="form-select" asp-items="ViewBag.Visits" required>
+                <option value="">-- choose --</option>
+            </select></div>
+        <div class="col-md-4 mb-2"><button class="btn btn-primary w-100">Show agenda</button></div>
+    </div>
+</form>
+
+<partial name="_Messages" />
+
+@if (visit != null)
+{
+    <p><strong>Visit #@visit.VisitId</strong>: @visit.StartDate?.ToString("yyyy-MM-dd") to @visit.EndDate?.ToString("yyyy-MM-dd"),
+       status <span class="badge bg-secondary">@visit.Status</span> - @visit.Purpose</p>
+}
+@if (Model.Count > 0)
+{
+    <partial name="_AgendaTable" model="Model" />
+}

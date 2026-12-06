@@ -1,0 +1,28 @@
+@model GermanyConnect.Models.Program
+@{ ViewData["Title"] = "Add Program"; }
+
+<h2>Add a degree program</h2>
+<p class="text-muted">Adds a new program to one of the GIU departments.</p>
+
+<partial name="_Messages" />
+
+<form asp-action="AddProgram" method="post" class="card card-body">
+    <div class="mb-2"><label asp-for="Name" class="form-label">Program name *</label>
+        <input asp-for="Name" class="form-control" maxlength="150" required /></div>
+    <div class="row">
+        <div class="col-md-4 mb-2"><label asp-for="DegreeLevel" class="form-label">Degree level *</label>
+            <select asp-for="DegreeLevel" class="form-select" required
+                    asp-items="new SelectList(GermanyConnect.Controllers.AcademicCatalogueController.DegreeLevels)">
+                <option value="">-- choose --</option>
+            </select></div>
+        <div class="col-md-4 mb-2"><label asp-for="TotalCreditHours" class="form-label">Total credit hours *</label>
+            <input asp-for="TotalCreditHours" type="number" min="1" max="400" class="form-control" required /></div>
+        <div class="col-md-4 mb-2"><label asp-for="DeptId" class="form-label">Department *</label>
+            <select asp-for="DeptId" class="form-select" asp-items="ViewBag.Departments" required>
+                <option value="">-- choose --</option>
+            </select></div>
+    </div>
+    <div class="mb-3"><label asp-for="Description" class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control" maxlength="500"></textarea></div>
+    <div><button class="btn btn-primary">Add program</button></div>
+</form>

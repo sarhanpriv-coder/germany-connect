@@ -1,0 +1,42 @@
+@* The model is the list of rows returned by GetExpiringAgreements. *@
+@model List<GermanyConnect.Models.ExpiringAgreementResult>
+@{
+    ViewData["Title"] = "Expiring Agreements";
+    var mine = ViewBag.MyAgreementIds as List<int> ?? new List<int>();
+}
+
+<h2>Agreements that expire soon</h2>
+
+<form asp-action="GetExpiringAgreements" method="get" class="card card-body mb-3">
+    <div class="row align-items-end">
+        <div class="col-md-4 mb-2"><label for="daysAhead" class="form-label">Expire within how many days? *</label>
+            <input id="daysAhead" name="daysAhead" type="number" min="1" max="3650" class="form-control"
+                   value="@ViewBag.DaysAhead" required /></div>
+        <div class="col-md-2 mb-2"><button class="btn btn-primary w-100">Search</button></div>
+    </div>
+</form>
+
+<partial name="_Messages" />
+
+@if (Model.Count > 0)
+{
+    <table class="table table-sm table-striped">
+        <thead><tr><th>ID</th><th>Agreement</th><th>Partner</th><th>Type</th><th>End date</th><th>Days left</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.AgreementId</td><td>@r.Agreement</td><td>@r.PartnerUniversity</td><td>@r.AgreementType</td>
+                <td>@r.EndDate?.ToString("yyyy-MM-dd")</td><td>@r.DaysRemaining</td>
+                <td>
+                    @if (mine.Contains(r.AgreementId))
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="UpdateAgreementStatus" asp-route-agreementId="@r.AgreementId">Change status</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p class="small text-muted">"Change status" appears only on agreements you coordinate.</p>
+}

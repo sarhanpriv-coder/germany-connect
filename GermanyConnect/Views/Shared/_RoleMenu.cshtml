@@ -1,0 +1,56 @@
+@* Navbar links for the current role only (Component 1 and Component 2). *@
+@using GermanyConnect.Helpers
+@{ string? role = CurrentUser.Role(Context); }
+
+@if (role == CurrentUser.Admin)
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Academic Catalogue</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="AcademicCatalogue" asp-action="AddProgram">Add program</a></li>
+            <li><a class="dropdown-item" asp-controller="AcademicCatalogue" asp-action="AddCourse">Add course</a></li>
+            <li><a class="dropdown-item" asp-controller="PartnerUniversities" asp-action="Create">Add partner university</a></li>
+        </ul>
+    </li>
+}
+else if (role == CurrentUser.Student)
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">My Profile</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="StudentProfile" asp-action="ViewMyProfile">View my profile</a></li>
+            <li><a class="dropdown-item" asp-controller="StudentProfile" asp-action="UpdateStudentProfile">Update my profile</a></li>
+            <li><a class="dropdown-item" asp-controller="StudentProfile" asp-action="AddCompletedCourse">Record a completed course</a></li>
+            <li><a class="dropdown-item" asp-controller="StudentProfile" asp-action="AddMySkill">Record a skill</a></li>
+        </ul>
+    </li>
+}
+else if (role == CurrentUser.Coordinator)
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Agreements</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="Agreements" asp-action="CreateMobilityAgreement">Create mobility agreement</a></li>
+            <li><a class="dropdown-item" asp-controller="Agreements" asp-action="UpdateAgreementStatus">Update agreement status</a></li>
+            <li><a class="dropdown-item" asp-controller="Agreements" asp-action="GetExpiringAgreements">Expiring agreements</a></li>
+            <li><a class="dropdown-item" asp-controller="Agreements" asp-action="ViewPartnerHistory">Partner history</a></li>
+        </ul>
+    </li>
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Professor Visits</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="ScheduleProfessorVisit">Schedule a visit</a></li>
+            <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="AddAgendaItem">Add agenda item</a></li>
+        </ul>
+    </li>
+}
+else if (role == CurrentUser.Professor)
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">My Visits</a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="RequestVisit">Request a visit</a></li>
+            <li><a class="dropdown-item" asp-controller="ProfessorVisits" asp-action="ViewVisitAgenda">View my visit agendas</a></li>
+        </ul>
+    </li>
+}

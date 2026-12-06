@@ -1,0 +1,26 @@
+﻿@* The model is the current role (null if none chosen yet). *@
+@model string?
+@using GermanyConnect.Helpers
+@{ ViewData["Title"] = "Home"; }
+
+<div class="text-center mb-4">
+    <h1 class="display-5">GIU Germany Connect</h1>
+    <p class="lead">Academic Opportunities and Cooperation Portal</p>
+</div>
+
+<partial name="_Messages" />
+
+@if (Model == null)
+{
+    <div class="alert alert-info text-center">
+        Start by choosing who you are.
+        <a class="btn btn-primary ms-2" asp-controller="ActAs" asp-action="Index">Choose role</a>
+    </div>
+}
+else
+{
+    <p class="text-center">
+        Welcome, <strong>@CurrentUser.Name(Context)</strong> (@Model).
+        Use the menu at the top to open your pages.
+    </p>
+}

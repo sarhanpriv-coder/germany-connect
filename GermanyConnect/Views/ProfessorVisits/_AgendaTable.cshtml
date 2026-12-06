@@ -1,0 +1,15 @@
+@* Agenda table shared by AddAgendaItem (coordinator) and ViewVisitAgenda (professor). *@
+@model List<GermanyConnect.Models.VisitAgendaResult>
+
+<table class="table table-sm table-striped">
+    <thead><tr><th>#</th><th>Type</th><th>Activity</th><th>Date and time</th><th>Location</th><th>Audience</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.SeqNo</td><td>@a.ActivityType</td><td>@a.Title</td>
+            <td>@a.DateTime?.ToString("yyyy-MM-dd HH:mm")</td><td>@a.Location</td><td>@a.Audience</td>
+        </tr>
+    }
+    </tbody>
+</table>

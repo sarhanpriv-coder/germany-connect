@@ -1,0 +1,71 @@
+@* The model is the role currently chosen (null if none). *@
+@model string?
+@using GermanyConnect.Helpers
+@{ ViewData["Title"] = "Choose role"; }
+
+<h2>Choose who you are</h2>
+<p class="text-muted">Temporary page until the login is finished: pick a role and a person from the database.</p>
+
+<partial name="_Messages" />
+
+@if (Model != null)
+{
+    <div class="alert alert-info">
+        You are acting as <strong>@Model</strong> (@CurrentUser.Name(Context)).
+        <form asp-action="Leave" method="post" class="d-inline">
+            <button class="btn btn-sm btn-outline-secondary ms-2">Clear role</button>
+        </form>
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-3">
+        <form asp-action="Index" method="post" class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@CurrentUser.Admin</h5>
+                <p class="card-text small">Adds programs, courses and partner universities.</p>
+                <input type="hidden" name="role" value="@CurrentUser.Admin" />
+            </div>
+            <div class="card-footer"><button class="btn btn-primary w-100">Act as Admin</button></div>
+        </form>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <form asp-action="Index" method="post" class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@CurrentUser.Student</h5>
+                <input type="hidden" name="role" value="@CurrentUser.Student" />
+                <select name="personId" class="form-select" asp-items="ViewBag.Students" required>
+                    <option value="">-- choose a student --</option>
+                </select>
+            </div>
+            <div class="card-footer"><button class="btn btn-primary w-100">Act as Student</button></div>
+        </form>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <form asp-action="Index" method="post" class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@CurrentUser.Coordinator</h5>
+                <input type="hidden" name="role" value="@CurrentUser.Coordinator" />
+                <select name="personId" class="form-select" asp-items="ViewBag.Coordinators" required>
+                    <option value="">-- choose a GIU academic --</option>
+                </select>
+            </div>
+            <div class="card-footer"><button class="btn btn-primary w-100">Act as Coordinator</button></div>
+        </form>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <form asp-action="Index" method="post" class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@CurrentUser.Professor</h5>
+                <input type="hidden" name="role" value="@CurrentUser.Professor" />
+                <select name="personId" class="form-select" asp-items="ViewBag.Professors" required>
+                    <option value="">-- choose a partner professor --</option>
+                </select>
+            </div>
+            <div class="card-footer"><button class="btn btn-primary w-100">Act as Professor</button></div>
+        </form>
+    </div>
+</div>

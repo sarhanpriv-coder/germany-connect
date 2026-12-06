@@ -1,0 +1,45 @@
+@* The model is the list of agreements this coordinator is responsible for. *@
+@model List<GermanyConnect.Models.CooperationAgreement>
+@{ ViewData["Title"] = "Update Agreement Status"; }
+
+<h2>Update the status of an agreement</h2>
+
+<partial name="_Messages" />
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">You do not coordinate any agreements yet.
+        <a asp-action="CreateMobilityAgreement">Create a mobility agreement</a> first.</div>
+}
+else
+{
+    <form asp-action="UpdateAgreementStatus" method="post" class="card card-body mb-4">
+        <div class="row align-items-end">
+            <div class="col-md-7 mb-2"><label for="agreementId" class="form-label">Agreement *</label>
+                <select id="agreementId" name="agreementId" class="form-select" required asp-items="ViewBag.AgreementList">
+                    <option value="">-- choose --</option>
+                </select></div>
+            <div class="col-md-3 mb-2"><label for="status" class="form-label">New status *</label>
+                <select id="status" name="status" class="form-select" required
+                        asp-items="new SelectList(GermanyConnect.Controllers.AgreementsController.Statuses)">
+                    <option value="">-- choose --</option>
+                </select></div>
+            <div class="col-md-2 mb-2"><button class="btn btn-primary w-100">Update</button></div>
+        </div>
+    </form>
+
+    <h5>My agreements</h5>
+    <table class="table table-sm table-striped">
+        <thead><tr><th>ID</th><th>Title</th><th>Partner</th><th>Start</th><th>End</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.AgreementId</td><td>@a.Title</td><td>@a.PartnerUni?.Uni.Name</td>
+                <td>@a.StartDate?.ToString("yyyy-MM-dd")</td><td>@a.EndDate?.ToString("yyyy-MM-dd")</td>
+                <td><span class="badge @(a.Status == "Active" ? "bg-success" : a.Status == "Expired" ? "bg-secondary" : "bg-danger")">@a.Status</span></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

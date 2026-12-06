@@ -1,0 +1,24 @@
+@{ ViewData["Title"] = "Add Partner University"; }
+<h2>Add Partner University</h2>
+
+@if (ViewBag.Success != null) { <div class="alert alert-success">@ViewBag.Success</div> }
+@if (ViewBag.Error != null)   { <div class="alert alert-danger">@ViewBag.Error</div> }
+
+<form method="post">
+    <div class="mb-2"><label>Name *</label>
+        <input name="name" class="form-control" required /></div>
+    <div class="mb-2"><label>Country</label>
+        <input name="country" class="form-control" /></div>
+    <div class="mb-2"><label>City</label>
+        <input name="city" class="form-control" /></div>
+    <div class="mb-2"><label>Description</label>
+        <textarea name="description" class="form-control"></textarea></div>
+    <div class="mb-2"><label>Partnership status</label>
+        <select name="partnershipStatus" class="form-select">
+            <option>Active</option>
+            <option>Inactive</option>
+        </select></div>
+    <div class="mb-2"><label>Contact info</label>
+        <input name="contactInfo" class="form-control" /></div>
+    <button class="btn btn-primary">Add university</button>
+</form>
